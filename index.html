@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMAWAH CORE V2000.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg-color: #060e18;
+            --panel-bg: #091524;
+            --border-color: #1a3c5e;
+            --text-main: #8ab4f8;
+            --text-green: #00ff41;
+            --text-red: #ff3333;
+            --text-white: #ffffff;
+            --text-yellow: #ffcc00;
+            --font-main: 'Share Tech Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 14px;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1800px;
+            height: 95vh;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #040914 0%, #081626 100%);
+            box-shadow: 0 0 30px rgba(0, 168, 255, 0.15) inset;
+            position: relative;
+        }
+
+        /* --- Header Section --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--border-color);
+            background: rgba(9, 21, 36, 0.8);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="%23c4a24c" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7L12 12L22 7L12 2Z"/><path d="M2 17L12 22L22 17M2 12L12 17L22 12"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        .title-box h3 {
+            font-size: 12px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .title-box h1 {
+            font-size: 24px;
+            color: var(--text-white);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .title-box p {
+            color: var(--text-green);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .power-rating {
+            text-align: right;
+        }
+
+        .power-rating span {
+            color: var(--text-white);
+            font-weight: bold;
+        }
+
+        .power-bar {
+            width: 300px;
+            height: 10px;
+            background: #111;
+            border: 1px solid var(--border-color);
+            margin-top: 5px;
+            position: relative;
+        }
+
+        .power-bar-fill {
+            height: 100%;
+            width: 98%;
+            background: linear-gradient(90deg, blue, green, yellow, red);
+            box-shadow: 0 0 5px red;
+        }
+
+        .power-rating-text {
+            font-size: 10px;
+            color: var(--text-red);
+            margin-top: 3px;
+            display: block;
+        }
+
+        /* --- Small Top Right Map --- */
+        .small-map {
+            width: 150px;
+            height: 80px;
+            border: 1px solid var(--border-color);
+            background-color: #03080f;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .small-map-bg {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg');
+            background-size: cover;
+            background-position: center;
+            filter: invert(0.5) sepia(1) saturate(3) hue-rotate(180deg) brightness(0.8) opacity(0.5);
+        }
+
+        .small-map-title {
+            font-size: 9px;
+            position: absolute;
+            top: 2px; left: 4px;
+            color: var(--text-white);
+            z-index: 2;
+        }
+        
+        .small-node {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--text-yellow);
+            box-shadow: 0 0 4px var(--text-yellow);
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        /* --- Main Grid --- */
+        .main-content {
+            display: grid;
+            grid-template-columns: 320px 1fr 380px;
+            grid-template-rows: 1fr auto;
+            flex-grow: 1;
+            padding: 15px;
+            gap: 15px;
+            height: calc(100% - 120px);
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 12px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            color: var(--text-white);
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* --- Left Column --- */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .integrity-box {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .integrity-box div { margin-bottom: 5px; font-weight: bold; }
+        .text-green { color: var(--text-green); text-shadow: 0 0 3px var(--text-green); }
+        .text-red { color: var(--text-red); text-shadow: 0 0 3px var(--text-red); }
+
+        .protocols-list {
+            list-style: none;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+        .protocols-list li span.proto-title { color: var(--text-white); font-weight: bold; }
+        
+        .ghost-btn {
+            background: none;
+            border: 1px solid var(--text-green);
+            color: var(--text-green);
+            padding: 2px 8px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            transition: 0.3s;
+            margin-left: 5px;
+        }
+        .ghost-btn:hover { background: var(--text-green); color: black; }
+
+        .packet-sniffer { flex-grow: 1; }
+        .chart-container {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            margin-top: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .bar {
+            flex: 1;
+            background-color: var(--text-main);
+            transition: height 0.1s ease;
+            box-shadow: 0 0 5px rgba(138, 180, 248, 0.5);
+        }
+        .bar.high { background-color: var(--text-green); box-shadow: 0 0 5px rgba(0, 255, 65, 0.5); }
+        .bar.alert { background-color: var(--text-red); box-shadow: 0 0 5px rgba(255, 51, 51, 0.5); }
+
+        /* --- Center Column (The Real Map) --- */
+        .center-col {
+            position: relative;
+            background-color: #030a13;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px #000000;
+        }
+
+        .real-map-layer {
+            position: absolute;
+            top: 5%;
+            left: 2%;
+            width: 96%;
+            height: 90%;
+            /* استخدام خريطة عالم حقيقية بصيغة SVG وتلوينها بالفلتر لتصبح زرقاء سيبرانية */
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: invert(0.6) sepia(1) saturate(4) hue-rotate(185deg) brightness(0.7) opacity(0.4);
+            z-index: 1;
+        }
+        
+        .map-grid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(26, 60, 94, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 60, 94, 0.3) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 2;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            z-index: 3;
+        }
+
+        /* الإحداثيات الجغرافية الحقيقية على الشاشة */
+        .node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            box-shadow: 0 0 15px currentColor;
+        }
+        .node.red { background-color: var(--text-red); color: var(--text-red); animation: pulse-red 1.5s infinite; }
+        .node.green { background-color: var(--text-green); color: var(--text-green); animation: pulse-green 1.5s infinite; }
+        .node.yellow { background-color: var(--text-yellow); color: var(--text-yellow); }
+
+        .node-label {
+            position: absolute;
+            color: var(--text-white);
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 3px 6px;
+            border: 1px solid #333;
+            z-index: 5;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+
+        /* Locations matched to the real map SVG */
+        #node-us { top: 40%; left: 22%; }
+        #node-moscow { top: 25%; left: 58%; }
+        #node-samawa { top: 42%; left: 62%; }
+
+        @keyframes pulse-red { 0% {box-shadow: 0 0 0 0 rgba(255,51,51,0.8);} 70% {box-shadow: 0 0 0 15px rgba(255,51,51,0);} 100% {box-shadow: 0 0 0 0 rgba(255,51,51,0);} }
+        @keyframes pulse-green { 0% {box-shadow: 0 0 0 0 rgba(0,255,65,0.8);} 70% {box-shadow: 0 0 0 15px rgba(0,255,65,0);} 100% {box-shadow: 0 0 0 0 rgba(0,255,65,0);} }
+
+        /* --- Right Column --- */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .live-attack {
+            border-color: var(--text-red);
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.15);
+        }
+        .critical-banner {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: var(--text-red);
+            text-align: center;
+            padding: 8px;
+            border: 1px solid var(--text-red);
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%, 100% {opacity: 1;} 50% {opacity: 0.5;} }
+
+        .attack-details {
+            line-height: 1.8;
+            font-size: 13px;
+        }
+        .attack-details span.label { color: var(--text-white); font-weight: bold; }
+        .attack-details span.value { color: var(--text-green); }
+        .attack-details span.value-red { color: var(--text-red); }
+
+        .action-bar-container {
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .action-bar {
+            width: 100%;
+            height: 8px;
+            background: #111;
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .action-fill {
+            width: 60%;
+            height: 100%;
+            background-color: #00a8ff;
+            box-shadow: 0 0 10px #00a8ff;
+            animation: load 2s infinite;
+        }
+        @keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
+
+        .system-snapshot {
+            font-size: 13px;
+            line-height: 1.9;
+        }
+        .system-snapshot .label { color: var(--text-white); font-weight: bold; }
+        .rotating-keys {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-green);
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .arrows { font-size: 18px; letter-spacing: -2px; animation: move-arrows 1s infinite linear; }
+        @keyframes move-arrows { 0% { transform: translateX(0); } 100% { transform: translateX(8px); } }
+
+        /* --- Footer (System Log) --- */
+        .system-log {
+            grid-column: 1 / -1;
+            height: 90px;
+            background-color: #03080f;
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            font-size: 13px;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: column-reverse;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+        .log-entry { margin-bottom: 4px; letter-spacing: 0.5px; }
+        .log-time { color: var(--text-main); }
+        .log-ok { color: var(--text-green); font-weight: bold; }
+        .log-alert { color: var(--text-red); font-weight: bold; }
+        .log-trace { color: var(--text-white); font-weight: bold; }
+        
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    
+    <div class="header">
+        <div class="header-left">
+            <div class="logo-placeholder"></div>
+            <div class="title-box">
+                <h3>SAMAWAH CYBER CORE V2000.0 - GLOBAL SOVEREIGN DEFENSE SYSTEM</h3>
+                <h1>SAMAWAH CORE V2000.0</h1>
+                <p>GENUINE SOVEREIGNTY | 100% REALITY ACTIVE</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="power-rating">
+                POWER RATING: <span>15,000,000,000 OPS/SEC</span>
+                <div class="power-bar">
+                    <div class="power-bar-fill"></div>
+                </div>
+                <span class="power-rating-text">MAXIMUM LOAD: 98%</span>
+            </div>
+            <div class="small-map">
+                <div class="small-map-bg"></div>
+                <span class="small-map-title">GLOBAL THREAT RAD</span>
+                <div class="small-node" style="top: 30%; left: 55%;"></div>
+                <div class="small-node" style="top: 45%; left: 60%;"></div>
+                <div class="small-node" style="top: 40%; left: 20%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="left-col">
+            <div class="integrity-box">
+                <div>SYSTEM INTEGRITY: <span class="text-green">OPTIMAL</span></div>
+                <div>NETWORK SENSORS: <span class="text-green">ONLINE</span></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">CORE PROTOCOLS</div>
+                <ul class="protocols-list">
+                    <li><span class="proto-title">1. ACTIVE PORT DEFENSE</span><br>80, 443, 8080 - <span class="text-green">[SECURE]</span></li>
+                    <li style="margin-top: 10px;"><span class="proto-title">2. SOVEREIGN ENCRYPTION</span><br>AES-256, X25519 - <span class="text-green">[ACTIVE]</span></li>
+                    <li style="margin-top: 10px;"><span class="proto-title">3. GHOST MODE</span><br><span class="text-red">OFF</span> | <button class="ghost-btn" onclick="toggleGhost(this)">ENABLE</button></li>
+                    <li style="margin-top: 10px;"><span class="proto-title">4. KILL SWITCH</span><br><span class="text-green">ARMED</span></li>
+                </ul>
+            </div>
+
+            <div class="panel packet-sniffer">
+                <div class="panel-title">NETWORK TRAFFIC PACKET SNIFFER (pcap)</div>
+                <div style="font-size: 11px; color: var(--text-red); font-weight: bold;">185.158.174.22 -> PACKET ANALYSIS -> IDENT_TRIGGERED</div>
+                <div class="chart-container" id="chart-container">
+                    </div>
+            </div>
+        </div>
+
+        <div class="center-col">
+            <div class="panel-title" style="position: absolute; top: 15px; left: 15px; z-index: 10; border: none; background: rgba(0,0,0,0.7); padding: 5px 10px; border: 1px solid var(--border-color);">GLOBAL THREAT RADAR</div>
+            
+            <div class="real-map-layer"></div>
+            
+            <div class="map-grid"></div>
+            
+            <svg class="map-svg">
+                <path d="M 22% 40% Q 40% 20% 58% 25%" stroke="#00ff41" stroke-width="1.5" fill="none" stroke-dasharray="6,6" style="animation: dash 10s linear infinite; opacity: 0.7;"/>
+                <path d="M 22% 40% Q 42% 50% 62% 42%" stroke="#8ab4f8" stroke-width="1.2" fill="none" opacity="0.6"/>
+                <path d="M 58% 25% L 62% 42%" stroke="#ff3333" stroke-width="2" fill="none" stroke-dasharray="4,4" style="animation: dash-reverse 5s linear infinite;"/>
+            </svg>
+
+            <div class="node red" id="node-us"></div>
+            <div class="node-label" style="top: 42%; left: 24%; color: var(--text-red); border-color: var(--text-red);">ACTIVE BREACH<br>AT/SHTON</div>
+
+            <div class="node red" id="node-moscow"></div>
+            <div class="node-label" style="top: 22%; left: 60%;">MOSCOW, RUSSIA</div>
+
+            <div class="node green" id="node-samawa"></div>
+            <div class="node-label" style="top: 45%; left: 63%;">SAMAWA, IRAQ</div>
+        </div>
+
+        <div class="right-col">
+            <div class="panel live-attack">
+                <div class="panel-title">LIVE ATTACK/TRACE ANALYSIS</div>
+                <div class="critical-banner">!!! CRITICAL INTRUSION DETECTED !!! [EU-WEST-1]</div>
+                
+                <div class="attack-details">
+                    <div><span class="label">REAL-TIME TRACE:</span> <span class="value-red">185.158.174.22</span></div>
+                    <div style="margin-top: 10px;"><span class="label">TRUE IDENTITY EXTRACTED:</span></div>
+                    <div class="value">DMITRY V. SOKOLOV</div>
+                    <div>EMAIL: d_sokolov_sec@ops.ru</div>
+                    
+                    <div style="margin-top: 10px;"><span class="label">DEVICE ID:</span> <span class="value-red">Captured</span></div>
+                    <div>DETAILE ID: 9668928e23-185.356.174.22</div>
+                    <div>EMAIL: d_sokolov_sec@ops.ru</div>
+                    
+                    <div class="action-bar-container">
+                        <span class="label">ACTION: REVERSE SHELL ACTIVE -> DATA WIPE INIT</span>
+                        <div class="action-bar"><div class="action-fill"></div></div>
+                    </div>
+                    <div class="value-red" style="margin-top: 5px; font-weight: bold;">HACKER DEVICE COMPROMISED</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">SYSTEM SNAPSHOT</div>
+                <div class="system-snapshot">
+                    <div><span class="label">LOCAL IP:</span><br><span class="text-green">192.168.8.100 (EarthLink iraq)</span></div>
+                    <div style="margin-top: 10px;"><span class="label">SYSTEM USER:</span><br>HUSEIN (Dell G15 verified)</div>
+                    <div style="margin-top: 10px;"><span class="label">HARDWARE LOAD:</span><br>CPU 88% | RAM 95% | GPU 70%</div>
+                    
+                    <div style="margin-top: 20px;"><span class="label">SOVEREIGN KEYS:</span><br>
+                        <div class="rotating-keys">
+                            ROTATING (75h left)
+                            <span class="arrows">>>>></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel system-log" id="system-log">
+            </div>
+
+    </div>
+</div>
+
+<style>
+    @keyframes dash { to { stroke-dashoffset: -50; } }
+    @keyframes dash-reverse { to { stroke-dashoffset: 50; } }
+</style>
+
+<script>
+    // 1. Packet Sniffer Chart 
+    const chartContainer = document.getElementById('chart-container');
+    const numBars = 45;
+    
+    for (let i = 0; i < numBars; i++) {
+        const bar = document.createElement('div');
+        bar.classList.add('bar');
+        chartContainer.appendChild(bar);
+    }
+
+    setInterval(() => {
+        const bars = document.querySelectorAll('.bar');
+        bars.forEach(bar => {
+            const height = Math.floor(Math.random() * 90) + 10;
+            bar.style.height = height + '%';
+            if (height > 85) bar.className = 'bar alert';
+            else if (height > 55) bar.className = 'bar high';
+            else bar.className = 'bar';
+        });
+    }, 150);
+
+    // 2. Ghost Mode Button
+    function toggleGhost(btn) {
+        if (btn.innerText === "ENABLE") {
+            btn.innerText = "DISABLE";
+            btn.style.background = "var(--text-green)";
+            btn.style.color = "black";
+            btn.previousElementSibling.innerText = "ON ";
+            btn.previousElementSibling.style.color = "var(--text-green)";
+        } else {
+            btn.innerText = "ENABLE";
+            btn.style.background = "none";
+            btn.style.color = "var(--text-green)";
+            btn.previousElementSibling.innerText = "OFF";
+            btn.previousElementSibling.style.color = "var(--text-red)";
+        }
+    }
+
+    // 3. Dynamic System Log 
+    const logContainer = document.getElementById('system-log');
+    
+    function addLog(htmlText) {
+        const div = document.createElement('div');
+        div.className = 'log-entry';
+        div.innerHTML = htmlText;
+        logContainer.prepend(div);
+        if (logContainer.children.length > 4) {
+            logContainer.removeChild(logContainer.lastChild);
+        }
+    }
+
+    addLog("<span class='log-ok'>[LIVE]</span> 03:22:45 Listening...");
+    addLog("<span class='log-ok'>[OK]</span> | <span class='log-alert'>[ALERT]</span> 03:23:12 RED_HANDSHAKE_DETECTED (Port 80) | <span class='log-trace'>[TRACE]</span> 03:23:13 INITIATING_DEEP_FINGERPRINT | <span class='log-ok'>[STATUS]</span> 03:23:18 IDENTITY_EXTRACTED_SUCCESS");
+
+    setInterval(() => {
+        if(Math.random() > 0.6) {
+            const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+            const ips = ["185.158.174.22", "192.168.8.100", "45.33.22.11"];
+            const rIp = ips[Math.floor(Math.random()*ips.length)];
+            addLog(`<span class='log-trace'>[TRACE]</span> ${time} Deep packet inspection active -> Origin: ${rIp}`);
+        }
+    }, 2500);
+
+</script>
+</body>
+</html>
